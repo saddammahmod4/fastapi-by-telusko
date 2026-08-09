@@ -1,7 +1,11 @@
 from fastapi import FastAPI
 from models import Product
+from config import SessionLocal, engine
+import database_models
 
 app = FastAPI()
+
+database_models.Base.metadata.create_all(bind=engine)
 
 @app.get("/")
 def greet():
@@ -16,6 +20,8 @@ products = [
 
 @app.get("/products")
 def get_all_products():
+    db = SessionLocal()
+    db.query()
     return products
 
 @app.get("/product/{id}")
